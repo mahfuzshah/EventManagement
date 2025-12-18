@@ -16,7 +16,7 @@ class EventManagerModel(models.Model):
     profile_image=models.ImageField(upload_to='media/profileImage', max_length=100, null=True)
     
     def __str__(self):
-        return self.manager_name
+        return f"{self.manager_name}"
     
 class EventModel(models.Model):
     CHOICE_TYPE=[
