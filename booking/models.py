@@ -7,7 +7,7 @@ class EventUserModel(AbstractUser):
     phone_number=models.CharField(max_length=20, null=True)
 
     def __str__(self):
-        return self.username
+        return f"{self.username}"
     
 class EventManagerModel(models.Model):
     manager_name=models.CharField(max_length=100, null=True)
