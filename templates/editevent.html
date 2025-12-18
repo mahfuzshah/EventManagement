@@ -1,0 +1,58 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+
+<div class="container">
+    <form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2>Edit Event</h2>
+    <label for="fname">Event Title</label>
+    <input type="text" id="fname" name="eventtitle" value="{{events.event_title}}">
+
+    <label for="lname">Event Type</label>
+    <select name="eventtype" id="lname">
+        <option value="" disabled selected>--Select Event Type--</option>
+        <option value="Conference" {% if events.event_type == 'Conference' %}selected{% endif %}>Conference</option>
+        <option value="Concert" {% if events.event_type == 'Concert' %}selected{% endif %}>Concert</option>
+        <option value="Wedding" {% if events.event_type == 'Wedding' %}selected{% endif %}>Wedding</option>
+    </select>
+
+    <label for="lname">Event Descriptions</label>
+    <textarea name="description" id="lname">{{events.event_description}}</textarea>
+
+    <label for="lname">Event Date</label> 
+    <input type="date" id="lname" name="event_date" value="{{ events.event_date|date:'Y-m-d' }}">
+
+    <label for="lname">Event Status</label>
+    <select name="eventstatus" id="lname">
+        <option value="" disabled selected>--Select Event Status--</option>
+        <option value="NotStarted" {% if events.status == 'NotStarted' %}selected{% endif %}>NotStarted</option>
+        <option value="Inprogress" {% if events.status == 'Inprogress' %}selected{% endif %}>Inprogress</option>
+        <option value="Completed" {% if events.status == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+
+    <label for="lname">Location</label>
+    <input type="text" id="lname" name="location" value="{{events.location}}">
+
+    <label for="lname">Event Manager</label>
+    <select name="manager" id="lname">
+        <option value="" disabled selected>--Select Event Manager--</option>
+        {% for m in managers %}
+        <option value="{{m.id}}" {% if events.event_manager.id == m.id %}selected{% endif %}>{{m.manager_name}}</option>
+        {% endfor %}
+    </select>
+
+    <!-- <label for="lname">Event Created By</label>
+    <select name="create_user" id="lname">
+        <option value="">--Select User--</option>
+        {% for u in users %}
+        <option value="{{u.id}}">{{u.username}}</option>
+        {% endfor %}
+    </select> -->
+    
+    <input type="submit" value="Update Event">
+</form>
+</div>
+
+{% endblock body %}

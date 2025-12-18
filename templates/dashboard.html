@@ -1,0 +1,24 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+  <div class="container">
+    <h3>Wellcome <span style="color: #007BFF;">{{ user.full_name }}</span> to your Dashboard.</h3>
+    <div class="cards">
+      {{ event_creator }}
+      {% for c in eventlists %}
+        <div class="card">
+          <h3>{{ c.event_title }}</h3>
+          <p class="price">Date: {{ c.event_date }}</p>
+          <p class="price">Status: {{ c.status }}</p>
+          <p>{{ c.event_description }}</p>
+          <p>
+            <button>Join</button>
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div cla
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+
+<div class="container">
+
+    <h2>All Event List</h2>
+
+    <table>
+        <tr>
+            <th>SL</th>
+            <th>Event Title</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>EventDate</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Manager</th>
+            <th>Created</th>
+            <th>CreatedDate</th>
+            {% if user.is_staff %}
+                <th>Action</th>
+            {% endif %}
+        </tr>
+        {% for e in eventlists %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{e.event_title}}</td>
+            <td>{{e.event_type}}</td>
+            <td>{{e.event_description}}</td>
+            <td>{{e.event_date}}</td>
+            <td>{{e.status}}</td>
+            <td>{{e.location}}</td>
+            <td>{{e.event_manager}}</td>
+            <td>{{e.created_by}}</td>
+            <td>{{e.created_at}}</td>
+            {% if user.is_staff %}
+                <td>
+                    <a href="{% url 'editevent' e.id %}">Edit</a> |
+                    <a class="delete" href="{% url 'deleteeventlist' e.id %}">Delete</a>
+                </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock body %}

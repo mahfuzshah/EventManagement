@@ -1,0 +1,31 @@
+    <div class="container">
+        <ul>
+            <li><a class="active" href="{% url 'home' %}">Home</a></li>
+
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            {% endif %}
+
+            {% if user.is_staff %}
+                <li><a href="{% url 'addeventmanager' %}">Add Manager</a></li>
+                <li><a href="{% url 'managerlist' %}">Manager List</a></li>
+            {% endif %}
+            {% if user.is_authenticated %}
+                {% if not user.is_staff %}
+                    <li><a href="{% url 'addevent' %}">Add Event</a></li>
+                {% endif %}
+                <li><a href="{% url 'eventlist' %}">Event List</a></li>
+            {% endif %}
+
+            <!-- RIGHT-SIDE NAV -->
+            <div class="right-links">
+                {% if not user.is_authenticated %}
+                    <li><a href="{% url 'register' %}">Register</a></li>
+                    <li><a href="{% url 'login' %}">Log In</a></li>
+                {% else %}
+                    <li><a href="{% url 'logout' %}">Log Out</a></li>
+                {% endif %}
+            </div>
+        </ul>
+
+    </div>
